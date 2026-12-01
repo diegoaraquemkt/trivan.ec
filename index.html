@@ -10,9 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 
-<!-- PayPal · Parte 1 (solo una vez por página) -->
+<!-- PayPal · Parte 1 (solo una vez por página) · suscripción -->
 <script
-  src="https://www.paypal.com/sdk/js?client-id=BAA_kZteoBwV6bsQ4BCr0meIzIinlzXdt8rmFFjALQvJ8xTVyNlfJKUYRIOlx5zKFS40Rjbhf_wlpOs3Po&components=hosted-buttons&disable-funding=venmo&currency=USD"
+  src="https://www.paypal.com/sdk/js?client-id=BAAlTNNcO33xFR_g6eXSBRSD2yrlI48AMGgxWyn4kBVznR4q3uRwkxh4O93vqz0acSKcxcVTur798mcnC0&vault=true&intent=subscription"
+  data-sdk-integration-source="button-factory"
   onerror="window.__paypalFailed = true">
 </script>
 
@@ -180,7 +181,7 @@
   .pcard ol li{font-size:15px; color:var(--ink)}
   .pcard ol li i{background:var(--g900); color:#fff; font-size:12px}
   .pay{background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:16px}
-  #paypal-container-RJ94MB4V5DKZ4{min-height:110px}
+  #paypal-container-P-8KE35944GH232833LNLX7C7Q{min-height:110px}
   .fallback{display:none; text-align:center; font-size:14px; color:var(--muted); line-height:1.5}
   .fallback a{display:block; margin-top:10px; background:var(--g900); color:#fff; font-weight:600; text-decoration:none; padding:14px; border-radius:10px}
   .fallback a:hover{background:var(--g600)}
@@ -399,10 +400,15 @@
         </ol>
         <div class="pay">
           <!-- PayPal · Parte 2 (el contenedor; el render se ejecuta al abrir esta vista) -->
-          <div id="paypal-container-RJ94MB4V5DKZ4"></div>
+          <div id="paypal-container-P-8KE35944GH232833LNLX7C7Q"></div>
+          <div class="fallback" id="pp-ok" role="status">
+            <b>¡Listo, ya eres parte de Trivan Community!</b><br>
+            Tu suscripción quedó activa. Escríbenos a @diegoaraque.mkt con este código para darte acceso al Discord:
+            <a id="pp-sub" href="https://www.instagram.com/diegoaraque.mkt/" target="_blank" rel="noopener"></a>
+          </div>
           <div class="fallback" id="fallback">
             No se pudo cargar el botón de pago. Puedes pagar directamente en PayPal:
-            <a href="https://www.paypal.com/ncp/payment/RJ94MB4V5DKZ4" rel="noopener">Pagar $30 en PayPal</a>
+            <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-8KE35944GH232833LNLX7C7Q" rel="noopener">Pagar $30 en PayPal</a>
           </div>
         </div>
         <p class="note">Pago seguro procesado por PayPal. Nosotros no guardamos los datos de tu tarjeta.</p>
@@ -422,7 +428,7 @@
   /* ---- Rutas: #pago muestra la página de pago; cualquier otro # muestra el inicio ---- */
   var ppDone = false, ppTries = 0;
   function showFallback() {
-    var box = document.getElementById('paypal-container-RJ94MB4V5DKZ4');
+    var box = document.getElementById('paypal-container-P-8KE35944GH232833LNLX7C7Q');
     if (box) box.style.display = 'none';
     document.getElementById('fallback').style.display = 'block';
   }
@@ -434,11 +440,19 @@
     }
     ppDone = true;
     /* PayPal · Parte 2 */
-    paypal.HostedButtons({
-      hostedButtonId: "RJ94MB4V5DKZ4",
-    }).render("#paypal-container-RJ94MB4V5DKZ4");
+    paypal.Buttons({
+      style: { shape: 'pill', color: 'gold', layout: 'vertical', label: 'subscribe' },
+      createSubscription: function (data, actions) {
+        return actions.subscription.create({ plan_id: 'P-8KE35944GH232833LNLX7C7Q' });
+      },
+      onApprove: function (data) {
+        document.getElementById('paypal-container-P-8KE35944GH232833LNLX7C7Q').style.display = 'none';
+        document.getElementById('pp-sub').textContent = data.subscriptionID;
+        document.getElementById('pp-ok').style.display = 'block';
+      }
+    }).render("#paypal-container-P-8KE35944GH232833LNLX7C7Q");
     setTimeout(function () {
-      var box = document.getElementById('paypal-container-RJ94MB4V5DKZ4');
+      var box = document.getElementById('paypal-container-P-8KE35944GH232833LNLX7C7Q');
       if (!box || box.children.length === 0) showFallback();
     }, 4000);
   }

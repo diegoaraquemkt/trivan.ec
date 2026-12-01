@@ -403,8 +403,8 @@
           <div id="paypal-container-P-8KE35944GH232833LNLX7C7Q"></div>
           <div class="fallback" id="pp-ok" role="status">
             <b>¡Listo, ya eres parte de Trivan Community!</b><br>
-            Tu suscripción quedó activa. Escríbenos a @diegoaraque.mkt con este código para darte acceso al Discord:
-            <a id="pp-sub" href="https://www.instagram.com/diegoaraque.mkt/" target="_blank" rel="noopener"></a>
+            Te estamos llevando al Discord. Si no se abre solo, entra aquí:
+            <a href="https://discord.gg/GGCvdGws9" rel="noopener">Entrar al Discord</a>
           </div>
           <div class="fallback" id="fallback">
             No se pudo cargar el botón de pago. Puedes pagar directamente en PayPal:
@@ -447,8 +447,8 @@
       },
       onApprove: function (data) {
         document.getElementById('paypal-container-P-8KE35944GH232833LNLX7C7Q').style.display = 'none';
-        document.getElementById('pp-sub').textContent = data.subscriptionID;
         document.getElementById('pp-ok').style.display = 'block';
+        setTimeout(function () { location.href = 'https://discord.gg/GGCvdGws9'; }, 1500);
       }
     }).render("#paypal-container-P-8KE35944GH232833LNLX7C7Q");
     setTimeout(function () {

@@ -68,7 +68,7 @@
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:20px; letter-spacing:-.03em; white-space:nowrap}
   .brand img{height:56px; margin-left:-4px; width:auto}
   .brand span{font-size:16px; font-weight:600; letter-spacing:-.02em; padding-left:12px; border-left:1px solid rgba(233,244,236,.4)}
-  .links{display:flex; gap:30px; list-style:none; padding:0}
+  .links{display:flex; gap:22px; list-style:none; padding:0}
   .links a{text-decoration:none; font-size:15px; font-weight:500; padding:10px 0; white-space:nowrap; background:linear-gradient(var(--l300),var(--l300)) 0 85%/0 2px no-repeat; transition:background-size .25s ease}
   .links a:hover{background-size:100% 2px}
   .nav-cta.btn{min-height:44px; padding:10px 20px; font-size:15px}
@@ -201,6 +201,29 @@
   .comunidad .logo-side{display:grid; place-items:center}
   .comunidad .logo-side img{width:min(320px,100%)}
 
+  /* Redes */
+  .redes{background:radial-gradient(44% 60% at 100% 100%,rgba(191,242,7,.22),rgba(191,242,7,0) 100%),radial-gradient(40% 60% at 0 0,rgba(31,140,100,.16),rgba(31,140,100,0) 100%),var(--paper)}
+  .dosr{display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:64px; align-items:start}
+  .red,.posts{list-style:none; padding:0}
+  .red{display:grid; gap:12px; margin-top:32px}
+  .red a{display:flex; align-items:center; gap:16px; padding:14px 20px 14px 14px; border-radius:24px; background:#fff; text-decoration:none; box-shadow:0 18px 34px -24px rgba(11,58,42,.6), inset 0 0 0 1px var(--line); transition:transform .25s var(--sale), box-shadow .25s var(--sale)}
+  .red a:hover{transform:translateY(-3px); box-shadow:0 26px 40px -22px rgba(11,58,42,.7), inset 0 0 0 1px var(--g600)}
+  .red a:focus-visible{border-radius:24px}
+  .ri{width:54px; height:54px; flex:none; border-radius:18px; display:grid; place-items:center; color:#fff; background:linear-gradient(150deg,var(--g600),var(--g900)); box-shadow:0 12px 20px -12px rgba(18,89,63,.9), inset 0 1px 0 rgba(255,255,255,.3)}
+  .ri svg{width:26px; height:26px; fill:currentColor}
+  .rt{flex:1; min-width:0}
+  .rt b{display:block; font-size:18px; line-height:1.3; font-weight:700; letter-spacing:-.02em}
+  .rt span{display:block; font-size:15px; color:var(--muted); overflow-wrap:anywhere}
+  .fl{width:22px; height:22px; flex:none; fill:none; stroke:var(--g600); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .ph{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px}
+  .ph h3{font-size:22px; line-height:1.25; font-weight:700; letter-spacing:-.025em}
+  .ph a{font-weight:600; color:var(--g900); text-underline-offset:4px; padding:8px 0; white-space:nowrap}
+  .posts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .posts a{display:block; border-radius:18px; overflow:hidden; box-shadow:0 20px 34px -22px rgba(11,58,42,.75); transition:transform .3s var(--sale)}
+  .posts a:hover{transform:translateY(-4px)}
+  .posts a:focus-visible{border-radius:18px}
+  .posts img{width:100%; height:auto; aspect-ratio:3/4; object-fit:cover}
+
   /* Contacto */
   .cta{color:#fff; text-align:center; background:var(--cuadros), radial-gradient(50% 60% at 50% 122%,#BFF207,rgba(191,242,7,.45) 45%,rgba(191,242,7,0) 100%), radial-gradient(60% 100% at 0 0,#1F2120,rgba(31,33,32,0) 100%), linear-gradient(180deg,#12593F,#093932)}
   .cta h2{font-size:clamp(40px,6.4vw,84px); line-height:1; letter-spacing:-.04em; font-weight:800}
@@ -264,7 +287,7 @@
   .back:hover{color:#fff}
 
   /* Responsive */
-  @media (max-width:1200px) and (min-width:1021px){ .brand span{display:none} .links{gap:22px} }
+  @media (max-width:1200px) and (min-width:1021px){ .brand span{display:none} .links{gap:19px} }
   @media (max-width:860px){
     .hero .grid{grid-template-columns:1fr; gap:48px}
     #fig1{max-width:560px; margin:0 auto}
@@ -276,6 +299,8 @@
     .pasos{grid-template-columns:1fr 1fr; gap:36px 28px}
     .pasos li:nth-child(2)::before{right:0}
     .servicios .dos{grid-template-columns:1fr; gap:40px}
+    .dosr{grid-template-columns:1fr; gap:48px}
+    .red{grid-template-columns:1fr 1fr}
     .servicios .fijo{position:static}
     .prod{grid-column:span 3}
     .prod.gr,.prod.ul{grid-column:1/-1}
@@ -314,6 +339,8 @@
     .stat b{font-size:22px}
     .banner,.comunidad .box{border-radius:24px; padding:28px 24px}
     .pasos{grid-template-columns:1fr}
+    .red{grid-template-columns:1fr}
+    .posts{grid-template-columns:1fr 1fr; gap:12px}
     .pasos li::before{right:0}
     .lista li{grid-template-columns:60px 1fr; gap:18px; padding:24px 0}
     .ic{width:60px; height:60px; border-radius:20px}
@@ -353,6 +380,7 @@
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#productos">Productos digitales</a></li>
         <li><a href="#comunidad">Comunidad</a></li>
+        <li><a href="#redes">Redes</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <a class="btn lime nav-cta" href="https://wa.me/593959541929?text=Hola%20Diego%2C%20vi%20tu%20web%20y%20quiero%20hablar%20de%20mi%20marca." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Hablemos</a>
@@ -518,6 +546,32 @@
             <a class="btn lime" href="#pago">Pagar $30 y unirme</a>
           </div>
           <div class="logo-side"><img src="data:image/png;base64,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" alt="Trivan — marketing · audiovisual"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section redes" id="redes">
+      <div class="wrap dosr">
+        <div class="rv">
+          <h2 class="title">Sígueme y mira el proceso.</h2>
+          <p class="sub">Casos de marca, reels y lo que pasa detrás de cámara.</p>
+          <ul class="red">
+            <li><a href="https://www.instagram.com/diegoaraque.mkt/" target="_blank" rel="noopener"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="rt"><b>Instagram</b><span>@diegoaraque.mkt</span></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@diegoaraque.mkt" target="_blank" rel="noopener"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="rt"><b>TikTok</b><span>@diegoaraque.mkt</span></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@diegoaraquemkt" target="_blank" rel="noopener"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="rt"><b>YouTube</b><span>@diegoaraquemkt</span></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61594189153431" target="_blank" rel="noopener"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="rt"><b>Facebook</b><span>Diego Araque Marketing Digital</span></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <div class="ph"><h3>En mi Instagram</h3><a href="https://www.instagram.com/diegoaraque.mkt/" target="_blank" rel="noopener">Ver todo</a></div>
+          <ul class="posts">
+            <li><a href="https://www.instagram.com/p/Dgdr24IkZWu/" target="_blank" rel="noopener"><img src="img/ig/Dgdr24IkZWu.jpg" width="346" height="462" loading="lazy" alt="Le revisé el Instagram a un asesor inmobiliario: 5 cambios que le harían ganar más clientes"></a></li>
+            <li><a href="https://www.instagram.com/reel/DgbU3iihdDK/" target="_blank" rel="noopener"><img src="img/ig/DgbU3iihdDK.jpg" width="346" height="462" loading="lazy" alt="Desarmo esta marca #2: ¿por qué IKEA te hace armar tus muebles?"></a></li>
+            <li><a href="https://www.instagram.com/reel/DgU4y5-BM88/" target="_blank" rel="noopener"><img src="img/ig/DgU4y5-BM88.jpg" width="346" height="462" loading="lazy" alt="Le revisé el Instagram a un asesor: 5 errores"></a></li>
+            <li><a href="https://www.instagram.com/reel/DgT6sAuRGAM/" target="_blank" rel="noopener"><img src="img/ig/DgT6sAuRGAM.jpg" width="346" height="462" loading="lazy" alt="Caso de marca en Ecuador: llegó el gigante y nadie hizo fila. Starbucks vs. Sweet &amp; Coffee"></a></li>
+            <li><a href="https://www.instagram.com/p/DgTmYBkIxgt/" target="_blank" rel="noopener"><img src="img/ig/DgTmYBkIxgt.jpg" width="346" height="462" loading="lazy" alt="Desarmo esta marca #1: por qué la gente salió a defender a Sweet &amp; Coffee"></a></li>
+            <li><a href="https://www.instagram.com/p/DdsnB4ukckJ/" target="_blank" rel="noopener"><img src="img/ig/DdsnB4ukckJ.jpg" width="346" height="462" loading="lazy" alt="Cómo creo carruseles en 10 minutos usando Claude"></a></li>
+          </ul>
         </div>
       </div>
     </section>

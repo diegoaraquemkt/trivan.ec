@@ -250,6 +250,73 @@
   .wa::before{content:""; position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 3px var(--l500); opacity:0; animation:onda 1.6s 4.5s ease-out 3; pointer-events:none}
   @keyframes onda{0%{transform:scale(1); opacity:.9} 100%{transform:scale(1.7); opacity:0}}
 
+
+  /* Registro: los leads llegan a Zapier */
+  .registro{background:radial-gradient(46% 70% at 0 100%,rgba(191,242,7,.24),rgba(191,242,7,0) 100%),radial-gradient(40% 60% at 100% 0,rgba(31,140,100,.16),rgba(31,140,100,0) 100%),var(--paper)}
+  .registro .dosg{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:64px; align-items:center}
+  .registro .alt{display:inline-flex; align-items:center; gap:9px; min-height:44px; margin-top:22px; font-weight:600; color:var(--g900); text-underline-offset:4px}
+  .registro .alt svg{width:20px; height:20px}
+  .ficha{background:#fff; border-radius:32px; padding:36px; box-shadow:0 40px 70px -40px rgba(11,58,42,.7), inset 0 0 0 1px var(--line)}
+  .campos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  .campos .todo{grid-column:1/-1}
+  .campo label{display:block; font-weight:600; font-size:15px; margin-bottom:7px}
+  .campo label i{color:#B8431F; font-style:normal}
+  .caja{width:100%; min-height:52px; padding:12px 16px; font:400 16px/1.4 Inter,sans-serif; color:var(--ink); background:#EFF4F0; border:1.5px solid #D0DCD4; border-radius:16px; transition:border-color .2s,background .2s}
+  .caja::placeholder,.tel input::placeholder{color:#5F7168; opacity:1}
+  .caja:hover{border-color:#9FB6A8}
+  .caja:focus,.tel:focus-within{border-color:var(--g600); background:#fff; outline:3px solid rgba(31,140,100,.24); outline-offset:0; border-radius:16px}
+  textarea.caja{display:block; min-height:84px; resize:vertical}
+  select.caja{appearance:none; -webkit-appearance:none; padding-right:44px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2312593F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 17px center; background-size:12px}
+  .tel{position:relative; display:flex; padding:0}
+  .tel > input{flex:1; min-width:0; border:0; background:none; padding:0 12px 0 11px; font:inherit; color:inherit; outline:0}
+  .pais{display:flex; align-items:center; gap:6px; padding:0 10px 0 14px; border:0; border-right:1.5px solid #D0DCD4; border-radius:14px 0 0 14px; background:none; color:inherit; font:600 16px/1 Inter,sans-serif; white-space:nowrap; cursor:pointer}
+  .pais:hover{background:#E0EBE3}
+  .pais svg{width:10px; fill:none; stroke:currentColor; stroke-width:2}
+  .paises{position:absolute; z-index:6; left:-2px; top:calc(100% + 8px); width:min(340px,calc(100vw - 80px)); padding:10px; background:#fff; border-radius:20px; box-shadow:0 26px 54px -16px rgba(8,41,30,.55), inset 0 0 0 1px var(--line)}
+  .paises .caja{min-height:46px; padding:9px 14px}
+  .paises ul{list-style:none; padding:0; margin-top:8px; max-height:246px; overflow:auto; overscroll-behavior:contain}
+  .paises li{display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; border-radius:12px; font-size:15.5px; cursor:pointer}
+  .paises li b{margin-left:auto; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums}
+  .paises li.on{background:#E0F0E6}
+  .paises li[aria-selected=true]{font-weight:700}
+  .paises .nada{color:var(--muted); cursor:default}
+  .err{display:none; margin-top:6px; font-size:14px; font-weight:600; color:#A5371D}
+  .mal .err{display:block}
+  .mal .caja{border-color:#C1492D; background-color:#FFF5F1}
+  .acepto{display:flex; align-items:flex-start; gap:12px; font-size:15px}
+  .acepto input{width:22px; height:22px; margin:0; flex:none; accent-color:var(--g900)}
+  .acepto label{display:inline; font-weight:400; margin:0; cursor:pointer}
+  .txtb{padding:0; border:0; background:none; color:inherit; font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+  .trampa{position:absolute; left:-9999px}
+  .aviso{font-size:15px; font-weight:600; color:#A5371D}
+  .aviso:empty{display:none}
+  .campos .btn{width:100%}
+  .campos .btn[aria-busy=true]{opacity:.75; cursor:progress}
+  .listo{padding:24px 0; outline:0}
+  .listo svg{width:64px; fill:none; stroke:var(--g600); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; margin-bottom:20px}
+  .listo h3{font-size:34px; line-height:1.1; letter-spacing:-.035em; margin-bottom:10px}
+  .listo p{font-size:17px; color:var(--muted); margin-bottom:20px; max-width:44ch}
+  .politica{margin:auto; width:calc(100% - 32px); max-width:600px; max-height:86vh; overflow:auto; border:0; border-radius:28px; padding:36px; color:var(--ink)}
+  .politica::backdrop{background:rgba(8,41,30,.72)}
+  .politica h2{font-size:30px; letter-spacing:-.035em; margin-bottom:16px}
+  .politica p{margin-bottom:14px}
+
+  /* El camino: paisaje 3D detrás de Mi historia */
+  .camino{position:relative; padding-top:0; background:#04170F; color:#fff}
+  .camino .fondo{position:absolute; inset:0}
+  .camino .cielo{position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; background:radial-gradient(60% 42% at 62% 34%,rgba(137,191,21,.42),transparent 70%),linear-gradient(#0A3526 0,#1A7553 36%,#04170F 62%)}
+  .camino canvas{display:block; width:100%; height:100%}
+  @media (min-width:1021px){.camino canvas{width:160%; max-width:none}}
+  .camino .cielo::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(4,23,15,.8),rgba(4,23,15,.5) 30%,transparent 56%)}
+  .camino .wrap{position:relative}
+  .salida{height:175vh}
+  .salida > div{position:sticky; top:76px; min-height:calc(100vh - 76px); min-height:calc(100svh - 76px); display:flex; flex-direction:column; justify-content:center; padding:40px 0}
+  .camino h2.title{font-size:clamp(42px,6.6vw,88px); line-height:1; max-width:11em}
+  .camino h2.title span{display:block; color:var(--l300)}
+  .camino .sub{color:#E3EFE8; max-width:50ch}
+  .camino .hojas{margin-top:0}
+  .camino .hoja{box-shadow:0 -14px 40px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(233,244,236,.16)}
+  .camino :focus-visible{outline-color:var(--l300)}
   /* Página de pago */
   .pago{min-height:100vh; color:#fff; display:flex; flex-direction:column;
     background:radial-gradient(70% 65% at 0% 100%, rgba(191,242,7,.65) 0%, rgba(137,191,21,.25) 45%, rgba(137,191,21,0) 100%), linear-gradient(180deg,var(--dark),var(--g900))}
@@ -300,6 +367,7 @@
     .pasos li:nth-child(2)::before{right:0}
     .servicios .dos{grid-template-columns:1fr; gap:40px}
     .dosr{grid-template-columns:1fr; gap:48px}
+    .registro .dosg{grid-template-columns:minmax(0,1fr); gap:36px}
     .red{grid-template-columns:1fr 1fr}
     .red li:last-child:nth-child(odd){grid-column:1/-1}
     .servicios .fijo{position:static}
@@ -341,6 +409,9 @@
     .banner,.comunidad .box{border-radius:24px; padding:28px 24px}
     .pasos{grid-template-columns:1fr}
     .red{grid-template-columns:1fr}
+    .campos{grid-template-columns:minmax(0,1fr)}
+    .ficha{padding:24px 20px; border-radius:26px}
+    .salida{height:150vh}
     .posts{grid-template-columns:1fr 1fr; gap:12px}
     .pasos li::before{right:0}
     .lista li{grid-template-columns:60px 1fr; gap:18px; padding:24px 0}
@@ -395,7 +466,7 @@
           <h1>Estrategia, contenido y marca personal que <span>sí venden.</span></h1>
           <p class="lead">Ayudo a profesionales y marcas a posicionarse, atraer prospectos y convertir su presencia digital en clientes. Primero la estrategia, después el contenido.</p>
           <div class="ctas">
-            <a class="btn lime" href="https://wa.me/593959541929?text=Hola%20Diego%2C%20quiero%20mi%20estrategia%20de%20marketing." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Quiero mi estrategia</a>
+            <a class="btn lime" href="#registro">Quiero mi estrategia</a>
             <a class="btn ghost" href="#productos">Ver productos digitales</a>
           </div>
           <div class="stats">
@@ -443,10 +514,46 @@
       </div>
     </section>
 
-    <section class="section" id="historia">
+    <section class="section registro" id="registro">
+      <div class="wrap dosg">
+        <div>
+          <h2 class="title">Cuéntanos tu objetivo</h2>
+          <p class="sub">Déjanos tus datos y te escribimos para ver cómo llegar ahí.</p>
+          <a class="alt" href="https://wa.me/593959541929?text=Hola%20Diego%2C%20vi%20tu%20web%20y%20quiero%20hablar%20de%20mi%20marca." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Prefiero escribir por WhatsApp</a>
+        </div>
+        <div class="ficha">
+<form id="lead" novalidate>
+        
+        <div class="campos">
+          <div class="campo"><label for="nombre">Nombre <i aria-hidden="true">*</i></label><input class="caja" id="nombre" name="nombre" autocomplete="name" maxlength="100" required aria-describedby="e-nombre"><p class="err" id="e-nombre">Escribe tu nombre.</p></div>
+          <div class="campo"><label for="empresa">Empresa</label><input class="caja" id="empresa" name="empresa" autocomplete="organization" maxlength="120"></div>
+          <div class="campo"><label for="tel">WhatsApp <i aria-hidden="true">*</i></label>
+            <div class="caja tel" id="caja-tel">
+              <button type="button" class="pais" id="pais" aria-haspopup="listbox" aria-expanded="false"><span id="p-ban"></span><span id="p-cod">+593</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5"/></svg></button>
+              <input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="099 999 9999" maxlength="24" required aria-describedby="e-tel">
+              <div class="paises" id="lista-p" hidden><input class="caja" id="busca" role="combobox" aria-expanded="true" aria-controls="ops" aria-autocomplete="list" aria-label="Buscar país o código" placeholder="Busca tu país" autocomplete="off"><ul id="ops" role="listbox" aria-label="Países"></ul></div>
+            </div><p class="err" id="e-tel">Revisa tu número.</p></div>
+          <div class="campo"><label for="correo">Correo <i aria-hidden="true">*</i></label><input class="caja" id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="160" required aria-describedby="e-correo"><p class="err" id="e-correo">Escribe un correo válido, como tu@correo.com.</p></div>
+          <div class="campo todo"><label for="necesidad">¿Qué necesitas?</label><select class="caja" id="necesidad" name="necesidad"><option value="">Selecciona una opción</option><option>Marca personal</option><option>Contenido y video</option><option>Meta Ads y prospectos</option><option>Estrategia de marketing</option><option>Mentoría 1 a 1</option><option>Todavía no lo sé</option></select></div>
+          <div class="campo todo"><label for="mensaje">Cuéntanos en una línea</label><textarea class="caja" id="mensaje" name="mensaje" rows="2" maxlength="600"></textarea></div>
+          <div class="campo todo" id="c-acepto"><div class="acepto"><input type="checkbox" id="acepto" required aria-describedby="e-acepto"><span><label for="acepto">Autorizo el tratamiento de mis datos según la</label> <button type="button" class="txtb" data-politica>política de datos</button>.</span></div><p class="err" id="e-acepto">Necesitamos tu autorización para contactarte.</p></div>
+          <div class="trampa" aria-hidden="true"><label>No llenar<input id="sitio" tabindex="-1" autocomplete="off"></label></div>
+          <p class="aviso todo" id="aviso" role="alert"></p>
+          <button class="btn primary todo" id="enviar" type="submit">Quiero que me contacten <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+<div class="listo" id="listo" tabindex="-1" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 25l11 11L40 13"/></svg><h3 id="l-t">Recibido.</h3><p>Ya tenemos tu objetivo. Te escribimos a <b id="l-tel"></b> para dar el siguiente paso.</p><button type="button" class="txtb" id="otra">Enviar otra respuesta</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section camino" id="historia">
+      <div class="fondo" aria-hidden="true"><div class="cielo"><canvas id="terreno"></canvas></div></div>
       <div class="wrap">
-        <h2 class="title rv">De analizar marcas ajenas a construir la mía.</h2>
+        <div class="salida"><div>
+        <h2 class="title rv">De analizar marcas ajenas <span>a construir la mía.</span></h2>
         <p class="sub rv">Todo empezó entendiendo a una marca desde adentro. Hoy hago lo mismo con profesionales y negocios que quieren que su presencia digital trabaje por ellos.</p>
+        </div></div>
         <ol class="hojas">
           <li class="hoja" style="--i:0">
             <figure><svg class="plano" viewBox="0 0 520 360" aria-hidden="true">
@@ -590,6 +697,11 @@
       </div>
     </section>
   </main>
+<dialog class="politica" id="politica" aria-labelledby="pt"><h2 id="pt">Política de datos</h2>
+<p>Diego Araque (Trivan) recibe los datos que escribes en el formulario: nombre, empresa, WhatsApp, correo, lo que necesitas y tu mensaje.</p>
+<p>Los usamos para contactarte y responder a tu solicitud. El formulario los envía a través de Zapier, el servicio que los recibe y organiza.</p>
+<p>Puedes pedir que los corrijamos o los borremos escribiendo a <a href="mailto:araquejuandiego498@gmail.com">araquejuandiego498@gmail.com</a>.</p>
+<form method="dialog"><button class="btn primary">Entendido</button></form></dialog>
 
   <footer class="foot">
     <div class="wrap row">
@@ -767,6 +879,159 @@
   }
 
   route();
+})();
+</script>
+<script>
+/* ==== Registro ==== */
+(()=>{
+/* Dirección de Zapier que recibe los leads */
+const ZAPIER = 'https://hooks.zapier.com/hooks/catch/29539577/SbzG9r5lOFIbYIef/';
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-politica]').forEach(b=>b.onclick=()=>$('#politica').showModal());
+
+/* ---------- País y código ---------- */
+const COD='EC593 CO57 PE51 VE58 MX52 US1 ES34 AR54 CL56 BO591 PA507 CR506 DO1 GT502 HN504 SV503 NI505 PY595 UY598 CU53 PR1 BR55 AF93 AL355 DE49 AD376 AO244 AI1 AG1 SA966 DZ213 AM374 AW297 AU61 AT43 AZ994 BS1 BD880 BB1 BH973 BE32 BZ501 BJ229 BM1 BY375 BA387 BW267 BN673 BG359 BF226 BI257 BT975 CV238 KH855 CM237 CA1 QA974 TD235 CN86 CY357 KM269 CG242 CD243 KP850 KR82 CI225 HR385 CW599 DK45 DM1 EG20 AE971 ER291 SK421 SI386 EE372 SZ268 ET251 PH63 FI358 FJ679 FR33 GA241 GM220 GE995 GH233 GI350 GD1 GR30 GL299 GP590 GU1 GF594 GN224 GW245 GQ240 GY592 HT509 HK852 HU36 IN91 ID62 IQ964 IR98 IE353 IS354 KY1 IL972 IT39 JM1 JP81 JO962 KZ7 KE254 KG996 KI686 XK383 KW965 LA856 LS266 LV371 LB961 LR231 LY218 LI423 LT370 LU352 MO853 MK389 MG261 MY60 MW265 MV960 ML223 MT356 MA212 MQ596 MU230 MR222 FM691 MD373 MC377 MN976 ME382 MZ258 MM95 NA264 NR674 NP977 NE227 NG234 NO47 NC687 NZ64 OM968 NL31 PK92 PW680 PS970 PG675 PF689 PL48 PT351 GB44 CF236 CZ420 RE262 RW250 RO40 RU7 WS685 KN1 SM378 LC1 VC1 ST239 SN221 RS381 SC248 SL232 SG65 SX1 SY963 SO252 LK94 ZA27 SD249 SS211 SE46 CH41 SR597 TH66 TW886 TZ255 TJ992 TL670 TG228 TO676 TT1 TN216 TM993 TR90 TV688 UA380 UG256 UZ998 VU678 VN84 YE967 DJ253 ZM260 ZW263';
+const nom=(()=>{try{const d=new Intl.DisplayNames(['es'],{type:'region'});return c=>d.of(c)}catch(e){return c=>c}})();
+const ban=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()));
+const P=COD.split(' ').map(x=>({c:x.slice(0,2),n:x.slice(2),t:nom(x.slice(0,2)),b:ban(x.slice(0,2))}));
+const top22=P.slice(0,22),resto=P.slice(22).sort((a,b)=>a.t.localeCompare(b.t,'es')),PAISES=[...top22,...resto];
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let pais=P[0],vis=[],act=0;
+const bp=$('#pais'),lp=$('#lista-p'),bq=$('#busca'),ops=$('#ops'),tel=$('#tel');
+function ponPais(p){pais=p;$('#p-ban').textContent=p.b;$('#p-cod').textContent='+'+p.n;bp.setAttribute('aria-label','País: '+p.t+', +'+p.n+'. Cambiar');tel.placeholder=p.c==='EC'?'099 999 9999':'Tu número'}
+function pinta(){
+  const q=llano(bq.value.trim()).replace(/^\+/,'');
+  vis=PAISES.filter(p=>!q||llano(p.t).includes(q)||p.n.startsWith(q)||p.c.toLowerCase()===q);
+  ops.textContent='';
+  vis.forEach((p,i)=>{const li=document.createElement('li');li.id='op'+i;li.setAttribute('role','option');li.setAttribute('aria-selected',p===pais);
+    const f=document.createElement('span'),b=document.createElement('b');f.textContent=p.b;f.setAttribute('aria-hidden','true');b.textContent='+'+p.n;li.append(f,p.t,b);
+    li.onmousedown=e=>e.preventDefault();li.onclick=()=>elige(p);ops.append(li)});
+  if(!vis.length){const li=document.createElement('li');li.className='nada';li.textContent='No encontramos ese país.';ops.append(li)}
+  marca(q?0:Math.max(0,vis.indexOf(pais)));
+}
+function marca(i){act=i;[...ops.children].forEach((l,k)=>l.classList.toggle('on',k===i&&!!vis.length));const l=$('#op'+i);if(l){bq.setAttribute('aria-activedescendant',l.id);ops.scrollTop=l.offsetTop-ops.offsetTop-96}}
+function abre(v,foco){lp.hidden=!v;bp.setAttribute('aria-expanded',v);if(v){bq.value='';pinta();bq.focus()}else if(foco)tel.focus()}
+function elige(p){ponPais(p);abre(false,true);if(tel.value)valida('tel')}
+bp.onclick=()=>abre(lp.hidden);bq.oninput=pinta;
+bq.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(vis.length)marca((act+(e.key==='ArrowDown'?1:-1)+vis.length)%vis.length)}
+  else if(e.key==='Enter'){e.preventDefault();if(vis[act])elige(vis[act])}
+  else if(e.key==='Escape'){e.preventDefault();lp.hidden=true;bp.setAttribute('aria-expanded',false);bp.focus()}
+  else if(e.key==='Tab')abre(false)};
+document.addEventListener('pointerdown',e=>{if(!$('#caja-tel').contains(e.target)&&!lp.hidden)abre(false)});
+ponPais(P[0]);
+
+/* Devuelve el número internacional (+593991234567) o '' si no es válido */
+const CON_CERO=['IT','SM','CI','GA','CG'];
+function numero(){
+  let v=tel.value.trim(),inter=/^(\+|00)/.test(v),d=v.replace(/\D/g,'');
+  if(inter){
+    d=d.replace(/^00/,'');
+    if(!d.startsWith(pais.n)){const p=[4,3,2,1].map(k=>PAISES.find(x=>x.n===d.slice(0,k))).find(Boolean);if(!p)return'';ponPais(p)}
+    d=d.slice(pais.n.length);
+  }else if(pais.c==='EC'&&d.length===12&&d.startsWith('593'))d=d.slice(3);
+  if(!CON_CERO.includes(pais.c))d=d.replace(/^0+/,'');
+  const ok=pais.c==='EC'?/^9\d{8}$/.test(d):pais.n==='1'?/^[2-9]\d{9}$/.test(d):d.length>=6&&d.length+pais.n.length<=15;
+  return ok?'+'+pais.n+d:'';
+}
+
+/* ---------- Validación y envío ---------- */
+const f=$('#lead'),reglas={
+  nombre:()=>$('#nombre').value.trim().length>1,
+  tel:()=>!!numero(),
+  correo:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#correo').value.trim()),
+  acepto:()=>$('#acepto').checked};
+function valida(id){
+  const ok=reglas[id](),el=$('#'+id);
+  if(id==='tel')$('#e-tel').textContent=!tel.value.trim()?'Escribe tu número de WhatsApp.':pais.c==='EC'?'Escribe un celular de Ecuador, como 099 123 4567.':'Ese número no parece de '+pais.t+'. Revísalo.';
+  el.closest('.campo').classList.toggle('mal',!ok);el.setAttribute('aria-invalid',!ok);return ok}
+for(const id in reglas){const el=$('#'+id);
+  el.addEventListener('blur',()=>{if(el.value&&id!=='acepto')valida(id)});
+  el.addEventListener(id==='acepto'?'change':'input',()=>{if(el.closest('.campo').classList.contains('mal'))valida(id)})}
+const bt=$('#enviar'),txt=bt.innerHTML,t0=Date.now();
+f.onsubmit=async e=>{
+  e.preventDefault();if(bt.getAttribute('aria-busy')==='true')return;
+  $('#aviso').textContent='';
+  const malos=Object.keys(reglas).filter(id=>!valida(id));
+  if(malos.length){$('#'+malos[0]).focus();return}
+  const wa=numero(),nombre=$('#nombre').value.trim();
+  const fin=()=>{$('#l-t').textContent='Recibido, '+nombre.split(/\s+/)[0]+'.';$('#l-tel').textContent=wa;f.hidden=true;$('#listo').hidden=false;$('#listo').focus({preventScroll:true});$('#registro').scrollIntoView({block:'nearest'})};
+  if($('#sitio').value||Date.now()-t0<2500){fin();return} /* robots */
+  bt.setAttribute('aria-busy','true');bt.textContent='Enviando…';
+  const corte=new AbortController(),reloj=setTimeout(()=>corte.abort(),15000);
+  try{
+    const r=await fetch(ZAPIER,{method:'POST',signal:corte.signal,body:new URLSearchParams({
+      nombre,empresa:$('#empresa').value.trim(),whatsapp:wa,pais:pais.t,correo:$('#correo').value.trim(),
+      necesidad:$('#necesidad').value,mensaje:$('#mensaje').value.trim(),acepta_datos:'sí',
+      origen:new URLSearchParams(location.search).get('utm_source')||'web',fecha:new Date().toISOString()})});
+    if(!r.ok)throw 0;fin();
+  }catch(err){$('#aviso').textContent='No se pudo enviar. Revisa tu conexión e inténtalo otra vez, o escríbenos por WhatsApp.'}
+  finally{clearTimeout(reloj);bt.removeAttribute('aria-busy');bt.innerHTML=txt}
+};
+$('#otra').onclick=()=>{f.reset();ponPais(P[0]);$('#listo').hidden=true;f.hidden=false;$('#nombre').focus()};
+})();
+
+/* ==== El camino de Mi historia (WebGL2) ==== */
+(()=>{
+  const cv=document.getElementById('terreno'),gl=cv.getContext('webgl2',{antialias:true,premultipliedAlpha:true});
+  if(!gl)return;
+  const sec=document.getElementById('historia'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let meta=0,pide=()=>{},talla=()=>{};
+  const mide=()=>{const r=sec.getBoundingClientRect();meta=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));pide()};
+  const com=`float via(float z){return 3.*sin(z*.16)+1.7*sin(z*.07+1.);}`;
+  const vs=`#version 300 es
+  precision highp float;in vec2 a;uniform mat4 M;uniform vec3 O;out vec3 w;${com}
+  float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){vec2 p=vec2(a.x,a.y+O.x);float s=0.,k=.62;vec2 q=p*.105+40.;for(int i=0;i<4;i++){s+=n(q)*k;q=q*2.03+7.;k*=.45;}
+  float d=abs(p.x-via(p.y));float y=pow(s,1.7)*12.*smoothstep(.9,13.,d)+s*.35;w=vec3(p.x,y,p.y);gl_Position=M*vec4(w,1.);}`;
+  const fs=`#version 300 es
+  precision highp float;in vec3 w;uniform vec3 C;uniform float A;uniform float T;out vec4 o;${com}
+  float ln(float v,float g){float f=abs(fract(v-.5)-.5)/fwidth(v);return 1.-smoothstep(g,g+1.,f);}
+  void main(){
+    vec3 N=normalize(cross(dFdx(w),dFdy(w)));if(N.y<0.)N=-N;float luz=.35+.75*max(0.,dot(N,normalize(vec3(-.55,.6,.35))));
+    float D=distance(w,C),fog=smoothstep(14.,50.,D);
+    vec3 c=mix(vec3(.018,.105,.072),vec3(.10,.46,.32),smoothstep(0.,7.,w.y))*luz;
+    c+=vec3(.36,.62,.16)*ln(w.y*2.2,.35)*.36*(1.-smoothstep(8.,40.,D));
+    c+=vec3(.6,.85,.2)*ln(w.y*.44,.6)*.38*(1.-smoothstep(12.,44.,D));
+    float pend=(3.*.16*cos(w.z*.16)+1.7*.07*cos(w.z*.07+1.));float d=abs(w.x-via(w.z))/sqrt(1.+pend*pend);
+    float hecho=1.-smoothstep(A-.2,A+.2,w.z),aa=fwidth(d);
+    float r=1.-smoothstep(.1,.1+aa*1.4,d);float guion=step(.45,fract(w.z*.9));
+    vec3 lima=vec3(.75,.95,.03);
+    c+=lima*exp(-d*2.2)*.34*hecho;c=mix(c,lima,r*mix(guion*.75,1.,hecho));
+    float pt=length(vec2(w.x-via(A),w.z-A));c=mix(c,vec3(1.),1.-smoothstep(.24,.24+aa,pt));
+    float on=fract(T*.45);c+=lima*(1.-smoothstep(.05,.05+aa*2.,abs(pt-.3-on*1.7)))*(1.-on);
+    float al=1.-fog;o=vec4(c*al,al);}`;
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const NX=230,NZ=230,PASO=.25,V=new Float32Array((NX+1)*(NZ+1)*2),I=new Uint32Array(NX*NZ*6);let k=0;
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){V[k++]=(i-NX/2)*PASO;V[k++]=j*PASO}
+  k=0;for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const q=j*(NX+1)+i;I[k++]=q;I[k++]=q+1;I[k++]=q+NX+1;I[k++]=q+1;I[k++]=q+NX+2;I[k++]=q+NX+1}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+  gl.bindAttribLocation(pr,0,'a');const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+  const u=n=>gl.getUniformLocation(pr,n),uM=u('M'),uO=u('O'),uC=u('C'),uA=u('A'),uT=u('T');gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+  const via=z=>3*Math.sin(z*.16)+1.7*Math.sin(z*.07+1);
+  const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],uni=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},pto=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  function cam(e,t,as){const z=uni([e[0]-t[0],e[1]-t[1],e[2]-t[2]]),x=uni(cruz([0,1,0],z)),y=cruz(z,x),g=1/Math.tan((as<.8?64:50)*Math.PI/360),n=.1,F=80;
+    const v=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-pto(x,e),-pto(y,e),-pto(z,e),1],p=[g/as,0,0,0,0,g,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0],m=new Float32Array(16);
+    for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let q=0;q<4;q++)s+=p[q*4+r]*v[c*4+q];m[c*4+r]=s}return m}
+  let pos=0,cola=0,vista=true;
+  talla=()=>{const d=Math.min(devicePixelRatio||1,innerWidth<800?1.5:1.75);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)};
+  function cuadro(t){
+    cola=0;pos=quieto?meta:pos+(meta-pos)*.09;
+    const z=4+pos*58,as=cv.width/cv.height,alt=5.6-1.5*Math.sin(Math.min(1,pos*1.2)*Math.PI),lx=as>1?1.9*(1-pos*.45):.3,e=[via(z)*.55-lx+(quieto?0:Math.sin(t*.00018)*.35),alt,z],m=[via(z+11)*.75-lx,1.1,z+12];
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uM,false,cam(e,m,as));gl.uniform3f(uO,Math.floor((z-3)/PASO)*PASO,0,0);gl.uniform3f(uC,...e);gl.uniform1f(uA,z+9.5+pos*2);gl.uniform1f(uT,quieto?.5:t*.001);
+    gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_INT,0);
+    if(!quieto)pide();
+  }
+  pide=()=>{if(!cola&&vista&&!document.hidden)cola=requestAnimationFrame(cuadro)};
+  new IntersectionObserver(x=>{vista=x[0].isIntersecting;pide()}).observe(sec);
+  document.addEventListener('visibilitychange',()=>pide());
+  addEventListener('scroll',mide,{passive:true});
+  new ResizeObserver(()=>{if(cv.clientWidth){talla();mide()}}).observe(cv);
+  mide();
 })();
 </script>
 </body>
